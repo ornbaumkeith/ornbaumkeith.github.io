@@ -25,7 +25,7 @@
     "id": "pairvoy",
     "name": "Pairvoy",
     "category": "Goal-planning application",
-    "status": "Windows 0.5.21 · Android 0.5.20 testing",
+    "status": "0.5.21 · Windows and Android testing",
     "summary": "Pairvoy helps couples plan personal and shared goals, track goal and weekly action progress independently, and celebrate milestone rewards. Testing installers are available for Windows x64 and Android.",
     "tags": [
       "Windows & Android",
@@ -45,7 +45,7 @@
     "download_url": "https://github.com/ornbaumkeith/ornbaumkeith.github.io/releases/download/pairvoy-v0.5.21/Pairvoy_0.5.21_Windows_x64_Setup.exe",
     "demo_url": null,
     "source_url": null,
-    "android_download_url": "https://github.com/ornbaumkeith/ornbaumkeith.github.io/releases/download/pairvoy-v0.5.20/Pairvoy_0.5.20_Android.apk"
+    "android_download_url": "https://github.com/ornbaumkeith/ornbaumkeith.github.io/releases/download/pairvoy-v0.5.21/Pairvoy_0.5.21_Android.apk"
   },
   {
     "id": "pairvoy-family",
