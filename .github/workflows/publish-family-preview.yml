@@ -9,11 +9,11 @@ on:
       package_run:
         description: Pairvoyforfamily package workflow run ID
         required: true
-        default: '46811693205'
+        default: '47263562252'
       quality_run:
         description: Pairvoyforfamily quality workflow run ID
         required: true
-        default: '46811693135'
+        default: '47263562450'
   push:
     branches: [master]
     paths: ['.github/workflows/publish-family-preview.yml']
@@ -25,13 +25,13 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     permissions:
       contents: write
     env:
       VERSION: ${{ inputs.version || '0.1.10' }}
-      PACKAGE_RUN: ${{ inputs.package_run || '46811693205' }}
-      QUALITY_RUN: ${{ inputs.quality_run || '46811693135' }}
+      PACKAGE_RUN: ${{ inputs.package_run || '47263562252' }}
+      QUALITY_RUN: ${{ inputs.quality_run || '47263562450' }}
       SOURCE_REPO: ornbaumkeith/Pairvoyforfamily
     steps:
       - name: Verify source runs and download private build artifacts
@@ -45,11 +45,15 @@ jobs:
           fi
           [[ "$VERSION" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
           [[ "$PACKAGE_RUN" =~ ^[0-9]+$ && "$QUALITY_RUN" =~ ^[0-9]+$ ]]
+          gh run watch "$PACKAGE_RUN" --repo "$SOURCE_REPO" --exit-status --interval 20
           package=$(gh run view "$PACKAGE_RUN" --repo "$SOURCE_REPO" --json conclusion,headSha,workflowName)
           quality=$(gh run view "$QUALITY_RUN" --repo "$SOURCE_REPO" --json conclusion,headSha,workflowName)
           jq -e '.conclusion == "success" and .workflowName == "Pairvoy Family public testing packages"' <<< "$package"
           jq -e '.conclusion == "success" and .workflowName == "Pairvoy Family quality, browser and security"' <<< "$quality"
-          [[ "$(jq -r .headSha <<< "$package")" == "$(jq -r .headSha <<< "$quality")" ]]
+          build_sha=$(jq -r .headSha <<< "$package")
+          [[ "$build_sha" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$build_sha" == "$(jq -r .headSha <<< "$quality")" ]]
+          echo "BUILD_SHA=$build_sha" >> "$GITHUB_ENV"
           gh run download "$PACKAGE_RUN" --repo "$SOURCE_REPO" --name Pairvoy-Family-Windows-Testing --dir windows
           gh run download "$PACKAGE_RUN" --repo "$SOURCE_REPO" --name Pairvoy-Family-Android-Testing --dir android
           windows="Pairvoyforfamily_${VERSION}_Windows_x64_Setup.exe"
@@ -68,7 +72,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          tag="pairvoy-family-v${VERSION}-testing"
+          tag="pairvoy-family-v${VERSION}-testing-${BUILD_SHA:0:7}"
           windows="Pairvoyforfamily_${VERSION}_Windows_x64_Setup.exe"
           android="Pairvoyforfamily_${VERSION}_Android_Test.apk"
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
@@ -79,6 +83,6 @@ jobs:
             exit 0
           fi
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --prerelease \
-            --title "Pairvoy for Family $VERSION testing preview" \
-            --notes 'Windows x64 setup is unsigned. Android APK is signed with a test certificate and uses a separate preview app ID. Use sample data during testing.' \
+            --title "Pairvoy for Family $VERSION testing preview (${BUILD_SHA:0:7})" \
+            --notes "Source build: $BUILD_SHA. Windows x64 setup is unsigned. The Android APK uses a separate preview app ID and a build-specific test certificate. Install it on a fresh test device to keep any existing preview data. Use sample data during testing." \
             "windows/$windows" windows/SHA256-Windows.txt "android/$android" android/SHA256-Android.txt
