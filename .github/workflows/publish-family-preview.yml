@@ -46,6 +46,7 @@ jobs:
           [[ "$VERSION" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
           [[ "$PACKAGE_RUN" =~ ^[0-9]+$ && "$QUALITY_RUN" =~ ^[0-9]+$ ]]
           gh run watch "$PACKAGE_RUN" --repo "$SOURCE_REPO" --exit-status --interval 20
+          gh run watch "$QUALITY_RUN" --repo "$SOURCE_REPO" --exit-status --interval 20
           package=$(gh run view "$PACKAGE_RUN" --repo "$SOURCE_REPO" --json conclusion,headSha,workflowName)
           quality=$(gh run view "$QUALITY_RUN" --repo "$SOURCE_REPO" --json conclusion,headSha,workflowName)
           jq -e '.conclusion == "success" and .workflowName == "Pairvoy Family public testing packages"' <<< "$package"
