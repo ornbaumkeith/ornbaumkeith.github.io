@@ -58,7 +58,8 @@ jobs:
           test -s "android/$android"
           for spec in "windows|SHA256-Windows.txt|$windows" "android|SHA256-Android.txt|$android"; do
             IFS='|' read -r dir checksum asset <<< "$spec"
-            read -r expected filename < "$dir/$checksum"
+            read -r expected filename < <(tr -d '\r' < "$dir/$checksum")
+            echo "Verifying $asset"
             [[ "$expected" =~ ^[0-9a-fA-F]{64}$ && "$filename" == "$asset" ]]
             (cd "$dir" && printf '%s  %s\n' "$expected" "$asset" | sha256sum --check)
           done
