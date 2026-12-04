@@ -13,7 +13,7 @@
     <a class="button secondary" href="#downloads">Windows &amp; Android downloads</a>
   </div>
   <div class="chips"><span class="pill">Personal &amp; shared goals</span><span class="pill">Local family profiles</span><span class="pill">Light &amp; dark modes</span></div>
-  <p class="pairvoy-update">Pairvoy for Family 0.1.10 · Windows beta candidate</p>
+  <p class="pairvoy-update">Pairvoy for Family 0.1.10 · Windows testing preview</p>
 </header>
 
 <nav class="section-nav" aria-label="Pairvoy for Family page sections">
@@ -131,7 +131,7 @@
 
 <section id="privacy" class="section" aria-labelledby="family-privacy-title">
   <h2 id="family-privacy-title">Privacy and local storage</h2>
-  <p>Goals, actions, and profiles live on the device. Use sample data during testing, especially for child profiles. Separate sign-ins, invitations, and cross-device sync are planned for a future release.</p>
+  <p>Goals, actions, and profiles live on the device. Use sample data during testing, especially for child profiles. The development branch includes a sign-in and invitation preview. This download uses local profiles and stores progress on one device.</p>
 </section>
 
 <section id="downloads" class="section" aria-labelledby="downloads-title">
@@ -139,29 +139,33 @@
   <div class="release-panel family-release">
     <div id="beta">
       <h3>Pairvoy for Family 0.1.10</h3>
-      <p>A device-local testing candidate for Windows, with an Android APK build configured. The Windows x64 installer passed automated quality, security and packaging checks.</p>
+      <p>Version 0.1.10 is available for Windows and Android testing. Use sample data while you evaluate installs, upgrades, and app behavior.</p>
       <h3>What's new</h3>
       <ul class="pairvoy-release-list">
-        <li>SMART goals and recurring daily actions.</li>
+        <li>Create a SMART goal with a vision, a numeric target, and custom one-time or recurring actions.</li>
+        <li>Review completed tasks with a daily heatmap and column chart across 1, 3, 6, or 12 months.</li>
         <li>Daily family quest, interactive Orbit, eight achievement types and customizable experience rewards.</li>
-        <li>Weekly recap, task notes and reflections.</li>
+        <li>Keep task notes and weekly reflections, and see weekly completion counts in goal details.</li>
+        <li>Use arrow keys to explore activity charts. Dialogs keep keyboard focus inside and return it to the opening control when closed.</li>
+        <li>JSON exports include fewer personal details. If the app cannot read saved data, it preserves the data and blocks changes.</li>
         <li>Live profile color and avatar previews, plus an optional six-month demo.</li>
       </ul>
       <h3>Installation and upgrades</h3>
-      <p>For Windows testing, extract the authorized ZIP, verify the included SHA-256 checksum, close Pairvoy and run the unsigned setup using the same Windows account and installation scope. Back up local data first. The installer is designed to retain existing records; actual in-place upgrade retention is not yet certified.</p>
+      <p>For Windows testing, download the setup, verify its SHA-256 checksum, close Pairvoy and run the unsigned setup using the same Windows account and installation scope. Back up local data first. The installer is designed to retain existing records; actual in-place upgrade retention is not yet certified.</p>
       <p class="family-release-note">Use fictional data during testing. Separate authenticated accounts and cloud sync are not available in this edition. Do not uninstall or clear application data to upgrade.</p>
     </div>
     <div class="release-status">
       <!-- FAMILY-WINDOWS-START -->
       <strong>Windows x64 · 0.1.10 testing</strong>
-      <a class="button" href="https://github.com/ornbaumkeith/Pairvoyforfamily/actions/runs/45522990217/artifacts/14981482491">Download Windows test build</a>
-      <p class="family-download-note">Unsigned setup inside a private GitHub Actions ZIP. Authorized testers only; public installer not yet available.</p>
-      <a class="text-link" href="https://github.com/ornbaumkeith/Pairvoyforfamily/actions/runs/45522990217">Build record &amp; verification ↗</a>
+      <a class="button" href="https://github.com/ornbaumkeith/ornbaumkeith.github.io/releases/download/pairvoy-family-v0.1.10-testing/Pairvoyforfamily_0.1.10_Windows_x64_Setup.exe">Download Windows test installer</a>
+      <p class="family-download-note">Unsigned Windows setup for testing.</p>
+      <a class="text-link" href="https://github.com/ornbaumkeith/ornbaumkeith.github.io/releases/download/pairvoy-family-v0.1.10-testing/SHA256-Windows.txt">Windows SHA-256 checksum</a>
       <!-- FAMILY-WINDOWS-END -->
       <!-- FAMILY-ANDROID-START -->
-      <strong class="family-platform-heading">Android · APK</strong>
-      <button class="button secondary" type="button" disabled aria-disabled="true">Download for Android (not yet available)</button>
-      <p class="family-download-note">A signed APK and device acceptance results have not been verified. No Google Play release is confirmed.</p>
+      <strong class="family-platform-heading">Android · 0.1.10 testing</strong>
+      <a class="button secondary" href="https://github.com/ornbaumkeith/ornbaumkeith.github.io/releases/download/pairvoy-family-v0.1.10-testing/Pairvoyforfamily_0.1.10_Android_Test.apk">Download Android test APK</a>
+      <p class="family-download-note">Signed with a test certificate. The APK installs as a separate preview app.</p>
+      <a class="text-link" href="https://github.com/ornbaumkeith/ornbaumkeith.github.io/releases/download/pairvoy-family-v0.1.10-testing/SHA256-Android.txt">Android SHA-256 checksum</a>
       <!-- FAMILY-ANDROID-END -->
       <a class="text-link" href="#workspace">View application screenshots ↑</a>
     </div>
