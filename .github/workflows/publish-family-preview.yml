@@ -34,7 +34,7 @@ jobs:
       QUALITY_RUN: ${{ inputs.quality_run || '46811693135' }}
       SOURCE_REPO: ornbaumkeith/Pairvoyforfamily
     steps:
-      - name: Verify and download private build artifacts
+      - name: Verify source runs and download private build artifacts
         env:
           GH_TOKEN: ${{ secrets.FAMILY_BUILD_READ_TOKEN }}
         run: |
