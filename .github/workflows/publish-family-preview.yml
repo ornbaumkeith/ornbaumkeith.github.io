@@ -9,11 +9,11 @@ on:
       package_run:
         description: Pairvoyforfamily package workflow run ID
         required: true
-        default: '47263562252'
+        default: '47267134045'
       quality_run:
         description: Pairvoyforfamily quality workflow run ID
         required: true
-        default: '47263562450'
+        default: '47267134054'
   push:
     branches: [master]
     paths: ['.github/workflows/publish-family-preview.yml']
@@ -30,8 +30,8 @@ jobs:
       contents: write
     env:
       VERSION: ${{ inputs.version || '0.1.10' }}
-      PACKAGE_RUN: ${{ inputs.package_run || '47263562252' }}
-      QUALITY_RUN: ${{ inputs.quality_run || '47263562450' }}
+      PACKAGE_RUN: ${{ inputs.package_run || '47267134045' }}
+      QUALITY_RUN: ${{ inputs.quality_run || '47267134054' }}
       SOURCE_REPO: ornbaumkeith/Pairvoyforfamily
     steps:
       - name: Verify source runs and download private build artifacts
