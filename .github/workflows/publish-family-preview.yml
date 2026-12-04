@@ -1,0 +1,83 @@
+name: Publish Pairvoy Family preview
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: App version
+        required: true
+        default: '0.1.10'
+      package_run:
+        description: Pairvoyforfamily package workflow run ID
+        required: true
+        default: '46811693205'
+      quality_run:
+        description: Pairvoyforfamily quality workflow run ID
+        required: true
+        default: '46811693135'
+  push:
+    branches: [master]
+    paths: ['.github/workflows/publish-family-preview.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pairvoy-family-preview-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version || '0.1.10' }}
+      PACKAGE_RUN: ${{ inputs.package_run || '46811693205' }}
+      QUALITY_RUN: ${{ inputs.quality_run || '46811693135' }}
+      SOURCE_REPO: ornbaumkeith/Pairvoyforfamily
+    steps:
+      - name: Verify and download private build artifacts
+        env:
+          GH_TOKEN: ${{ secrets.FAMILY_BUILD_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${GH_TOKEN:-}" ]]; then
+            echo "::error::Add FAMILY_BUILD_READ_TOKEN with Actions read on Pairvoyforfamily."
+            exit 1
+          fi
+          [[ "$VERSION" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          [[ "$PACKAGE_RUN" =~ ^[0-9]+$ && "$QUALITY_RUN" =~ ^[0-9]+$ ]]
+          package=$(gh run view "$PACKAGE_RUN" --repo "$SOURCE_REPO" --json conclusion,headSha,workflowName)
+          quality=$(gh run view "$QUALITY_RUN" --repo "$SOURCE_REPO" --json conclusion,headSha,workflowName)
+          jq -e '.conclusion == "success" and .workflowName == "Pairvoy Family public testing packages"' <<< "$package"
+          jq -e '.conclusion == "success" and .workflowName == "Pairvoy Family quality, browser and security"' <<< "$quality"
+          [[ "$(jq -r .headSha <<< "$package")" == "$(jq -r .headSha <<< "$quality")" ]]
+          gh run download "$PACKAGE_RUN" --repo "$SOURCE_REPO" --name Pairvoy-Family-Windows-Testing --dir windows
+          gh run download "$PACKAGE_RUN" --repo "$SOURCE_REPO" --name Pairvoy-Family-Android-Testing --dir android
+          windows="Pairvoyforfamily_${VERSION}_Windows_x64_Setup.exe"
+          android="Pairvoyforfamily_${VERSION}_Android_Test.apk"
+          test -s "windows/$windows"
+          test -s "android/$android"
+          for spec in "windows|SHA256-Windows.txt|$windows" "android|SHA256-Android.txt|$android"; do
+            IFS='|' read -r dir checksum asset <<< "$spec"
+            read -r expected filename < "$dir/$checksum"
+            [[ "$expected" =~ ^[0-9a-fA-F]{64}$ && "$filename" == "$asset" ]]
+            (cd "$dir" && printf '%s  %s\n' "$expected" "$asset" | sha256sum --check)
+          done
+      - name: Publish preview through the website repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="pairvoy-family-v${VERSION}-testing"
+          windows="Pairvoyforfamily_${VERSION}_Windows_x64_Setup.exe"
+          android="Pairvoyforfamily_${VERSION}_Android_Test.apk"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,assets |
+              jq -e --arg windows "$windows" --arg android "$android" '
+                .isDraft == false and
+                ([.assets[].name] | sort) == ([$windows,$android,"SHA256-Windows.txt","SHA256-Android.txt"] | sort)'
+            exit 0
+          fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "Pairvoy for Family $VERSION testing preview" \
+            --notes 'Windows x64 setup is unsigned. Android APK is signed with a test certificate and uses a separate preview app ID. Use sample data during testing.' \
+            "windows/$windows" windows/SHA256-Windows.txt "android/$android" android/SHA256-Android.txt
