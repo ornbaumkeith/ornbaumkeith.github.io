@@ -1,0 +1,54 @@
+name: Stage verified Pairvoy 0.5.22
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/stage-pairvoy-0522.yml']
+permissions:
+  contents: write
+concurrency: pairvoy-0522-publication
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Download the verified installer artifacts
+        env:
+          GH_TOKEN: ${{ secrets.PAIRVOY_BUILD_READ_TOKEN }}
+          SOURCE: ornbaumkeith/Pairvoy
+          SOURCE_SHA: ff8e05ed967c14c15b4f425dea7350134d3aed7e
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::PAIRVOY_BUILD_READ_TOKEN is missing from this repository's Actions secrets."
+            exit 1
+          fi
+          for id in 47470764979 47470764977; do
+            gh run view "$id" --repo "$SOURCE" --json conclusion,headSha |
+              jq -e --arg sha "$SOURCE_SHA" '.headSha == $sha and .conclusion == "success"'
+          done
+          gh run download 47470764979 --repo "$SOURCE" --name Pairvoy-0.5.22-Windows --dir windows
+          gh run download 47470764977 --repo "$SOURCE" --name Pairvoy-0.5.22-Android-Build --dir android
+          jq -e '.ok == true and .hasNode == false' windows/windows-smoke.json
+          mkdir release
+          for entry in 'windows/Pairvoy_0.5.22_Windows_x64_Setup.exe' 'android/Pairvoy_0.5.22_Android.apk'; do
+            expected=$(python3 -c 'import sys; print(open(sys.argv[1], encoding="utf-8-sig").read().split()[0])' "$entry.sha256")
+            [[ "$expected" =~ ^[a-fA-F0-9]{64}$ ]]
+            printf '%s  %s\n' "$expected" "$entry" | sha256sum --check
+            cp "$entry" release/
+            printf '%s  %s\n' "$expected" "${entry##*/}" > "release/${entry##*/}.sha256"
+          done
+      - name: Stage GitHub release for the coordinated cutover
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=pairvoy-v0.5.22
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::Release exists. Inspect its assets before making changes."
+            exit 1
+          fi
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --prerelease \
+            --target "$GITHUB_SHA" --title "Pairvoy 0.5.22 testing build" \
+            --notes "Verified source ff8e05ed967c14c15b4f425dea7350134d3aed7e. Unsigned Windows x64 installer and signed Android APK, with SHA-256 checksums. Android upgrade from 0.5.21 passed. Includes Activity Monitor, goal editor, theme, privacy, and signup improvements. Parent-managed profiles for ages 10 to 12 remain pending." \
+            release/*
