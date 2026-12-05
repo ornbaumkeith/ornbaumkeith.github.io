@@ -14,13 +14,13 @@ jobs:
     steps:
       - name: Download the verified installer artifacts
         env:
-          GH_TOKEN: ${{ secrets.PAIRVOY_BUILD_READ_TOKEN }}
+          GH_TOKEN: ${{ secrets.PAIRVOY_BUILD_READ_TOKEN_30 }}
           SOURCE: ornbaumkeith/Pairvoy
           SOURCE_SHA: ff8e05ed967c14c15b4f425dea7350134d3aed7e
         run: |
           set -euo pipefail
           if [[ -z "$GH_TOKEN" ]]; then
-            echo "::error::PAIRVOY_BUILD_READ_TOKEN is missing from this repository's Actions secrets."
+            echo "::error::PAIRVOY_BUILD_READ_TOKEN_30 is missing from this repository's Actions secrets."
             exit 1
           fi
           for id in 47470764979 47470764977; do
