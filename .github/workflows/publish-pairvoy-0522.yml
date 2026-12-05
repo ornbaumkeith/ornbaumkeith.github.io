@@ -1,0 +1,32 @@
+name: Publish Pairvoy 0.5.22 after API cutover
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/publish-pairvoy-0522.yml']
+permissions:
+  contents: write
+concurrency: pairvoy-0522-publication
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify the draft and wait for the matching live API
+        run: |
+          set -euo pipefail
+          gh release view pairvoy-v0.5.22 --repo "$GITHUB_REPOSITORY" --json isDraft,assets |
+            jq -e '.isDraft == true and ([.assets[].name] | sort) == ["Pairvoy_0.5.22_Android.apk","Pairvoy_0.5.22_Android.apk.sha256","Pairvoy_0.5.22_Windows_x64_Setup.exe","Pairvoy_0.5.22_Windows_x64_Setup.exe.sha256"]'
+          for attempt in {1..20}; do
+            if curl -fsS --max-time 15 https://tandem-api-ornbaumkeith.onrender.com/health |
+              jq -e '.ok == true and .service == "pairvoy" and .version == "0.5.22"'; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Pairvoy 0.5.22 API health verification did not pass."
+          exit 1
+      - name: Publish the verified installers
+        run: gh release edit pairvoy-v0.5.22 --repo "$GITHUB_REPOSITORY" --draft=false
