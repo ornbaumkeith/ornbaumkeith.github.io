@@ -1,0 +1,68 @@
+/* Shared spacing for portfolio pages and articles. */
+:root {
+  --section-inset: clamp(20px, 2.2vw, 28px);
+  --panel-inset: clamp(16px, 2.3vw, 28px);
+  --layout-gap: clamp(14px, 1.6vw, 20px);
+}
+
+.footer { margin-top: var(--layout-gap); padding-block: 16px; }
+.home-page > .section { padding-block: var(--section-inset); }
+.home-page .hero { padding-block: clamp(24px, 3.4vw, 44px); }
+.home-page .project-art, .home-page .project-copy { padding: var(--panel-inset); }
+
+.project-directory > .page-hero { padding-block: clamp(24px, 3.2vw, 42px) 20px; }
+.project-directory .toolbar { margin-block: 8px var(--layout-gap); gap: 12px; }
+.project-directory .project-list, .study-page .companion-list { display: grid; gap: var(--layout-gap); }
+:is(.project-directory, .study-page) :is(.project-art, .project-copy) {
+  padding: var(--panel-inset);
+  min-height: 0;
+}
+.project-directory .quiet-panel { margin-top: var(--layout-gap); padding: var(--panel-inset); }
+
+.resource-page-hero.page-hero { gap: var(--layout-gap); padding-block: var(--section-inset) 16px; }
+.resource-section.section { padding-block: 16px var(--section-inset); }
+.resource-collection .resource-entry { padding: var(--panel-inset); }
+.resource-collection .resource-features { gap: 10px var(--layout-gap); margin-block: 18px; }
+.resource-collection .resource-actions { margin-block: 14px 18px; }
+.resource-collection .resource-media { margin-top: 18px; padding-top: 16px; }
+.resource-collection .resource-gallery { gap: var(--layout-gap); margin-top: 12px; }
+
+.about-profile .hero { padding-block: clamp(24px, 3.2vw, 42px) var(--layout-gap); gap: clamp(18px, 3vw, 40px); }
+.about-profile .stats { margin-bottom: var(--layout-gap); }
+.about-profile .section { padding-top: var(--section-inset); }
+.about-profile .section > header { margin-bottom: 16px; }
+.about-profile .section.last { padding-bottom: var(--section-inset); }
+
+:is(.clearworth-page, .pairvoy-page, .claimfield-page, .study-page) > .section {
+  padding-block: var(--section-inset);
+}
+.clearworth-page > #features { padding-block: var(--section-inset); }
+:is(.clearworth-page, .pairvoy-page, .claimfield-page, .study-page) > .section-nav {
+  gap: 0 clamp(14px, 2vw, 22px);
+  padding-block: 4px;
+}
+:is(.clearworth-page, .pairvoy-page, .claimfield-page, .study-page) .section-head { margin-bottom: 16px; }
+:is(.clearworth-page, .pairvoy-page, .claimfield-page, .study-page) .detail-grid { gap: var(--layout-gap); }
+:is(.clearworth-page, .study-page) > .cw-hero,
+.pairvoy-page > :is(.pairvoy-page-heading, .pairvoy-hero),
+.claimfield-page > .cf-hero { padding-block: var(--section-inset) 18px; }
+.family-page .pairvoy-hero { gap: 12px; }
+.claimfield-page .cf-wordmark, .claimfield-page .cf-hero h1 { margin-bottom: 14px; }
+.claimfield-page .cf-status { margin-block: 16px 0; }
+.claimfield-page .cf-hero-image { margin-top: var(--layout-gap); }
+.claimfield-page .cf-hero-figure figcaption { margin-top: 8px; }
+.claimfield-page :is(.cf-gallery, .cf-steps, .cf-architecture) { gap: var(--layout-gap); }
+.claimfield-page .cf-video-figure { margin-block: 14px; }
+
+.blog-page .intro { padding-block: clamp(24px, 3.2vw, 42px) var(--layout-gap); }
+.blog-page .feature-copy { padding: var(--panel-inset); }
+.blog-page .archive, .blog-page .related { padding-block: var(--section-inset); }
+.blog-page .crumb { margin-block: 16px; }
+.blog-page .post-figure { margin-bottom: var(--layout-gap); }
+.blog-page .post-layout { gap: clamp(16px, 3vw, 36px); }
+.blog-page .prose h2 { margin-top: var(--section-inset); }
+.blog-page .conversation { margin-top: var(--layout-gap); }
+
+@media (max-width: 600px) {
+  .blog-page .feature-art { padding: 0 16px 16px; }
+}
