@@ -5,15 +5,7 @@
 
 <header class="pairvoy-hero">
   <div class="eyebrow family-brand"><img src="../../assets/pairvoy-family/logo.png" width="42" height="42" alt="">For families with shared goals</div>
-  <h1><span class="pairvoy-title-line">Pairvoy for Family</span>
-    <span class="pairvoy-title-line family-title-accent">Grow together.</span></h1>
-  <p class="pairvoy-intro">Give everyone in the family a goal to work toward and a way to help. Pick a goal, break it into small steps, and make time to see how far you’ve come together.</p>
-  <div class="actions">
-    <a class="button" href="#workspace">See the workspace</a>
-    <a class="button secondary" href="#downloads">Windows &amp; Android downloads</a>
-  </div>
-  <div class="chips"><span class="pill">Personal &amp; shared goals</span><span class="pill">Local family profiles</span><span class="pill">Light &amp; dark modes</span></div>
-  <p class="pairvoy-update">Pairvoy for Family 0.1.10 · Windows and Android testing preview</p>
+  <h1>Pairvoy for Family</h1>
 </header>
 
 <nav class="section-nav" aria-label="Pairvoy for Family page sections">
@@ -29,7 +21,6 @@
 <section id="workspace" class="section" aria-labelledby="workspace-title">
   <div class="section-head"><div><div class="eyebrow">Application previews</div><h2 id="workspace-title">See Pairvoy for Family in action</h2></div></div>
   <!-- FAMILY-GALLERY-START -->
-  <p class="gallery-intro">Explore actual screenshots from the development preview. Select an image to view it full size.</p>
   <div class="family-gallery-lead">
     <figure class="app-shot family-capture family-desktop"><a href="/assets/pairvoy-family/gallery/home-desktop.webp"><img src="/assets/pairvoy-family/gallery/home-desktop.webp" width="1600" height="763" alt="Desktop home: Shared progress, interactive Family Orbit and daily quest" loading="eager" fetchpriority="high" decoding="async"></a><figcaption><strong>Desktop home</strong>Shared progress, interactive Family Orbit and daily quest</figcaption></figure>
     <figure class="app-shot family-capture family-mobile"><a href="/assets/pairvoy-family/gallery/home-mobile.webp"><img src="/assets/pairvoy-family/gallery/home-mobile.webp" width="500" height="910" alt="Mobile home: Responsive light-mode dashboard" loading="lazy" decoding="async"></a><figcaption><strong>Mobile home</strong>Responsive light-mode dashboard</figcaption></figure>
@@ -61,7 +52,6 @@
 
 <section class="section" id="why" aria-labelledby="why-title">
 <h2 id="why-title">Small steps. Stronger families.</h2>
-<p>Family life gets busy. Good intentions can disappear between school, work, sports and household responsibilities. Pairvoy for Family gives parents and children a simple place to turn those intentions into everyday actions, check in with each other, and celebrate what they achieve.</p>
 <div class="feature-grid">
 <article class="feature"><h3>Build responsibility</h3><p>Give each family member age-appropriate commitments and a clear next step, without comparing siblings by workload.</p></article>
 <article class="feature"><h3>Make time for connection</h3><p>Work toward shared experiences, establish healthy routines and reflect on what matters together.</p></article>
@@ -97,7 +87,6 @@
 
 <section id="build-details" class="section" aria-labelledby="family-build-title">
   <h2 id="family-build-title">Build details and dependencies</h2>
-  <p>Pairvoy for Family uses the same ORBIT interface across its configured builds. A shared rules engine validates changes to goals, milestones, and profiles before saving them to the device.</p>
   <dl class="family-platforms">
     <div>
       <dt>Web</dt>
@@ -125,8 +114,6 @@
       <tr><th scope="row">Electron / electron-builder</th><td>45.0.0 / 26.18.0</td><td>Windows runtime and installer packaging</td></tr>
     </tbody>
   </table>
-  <p><strong>Build environment.</strong> The project declares Node.js 24 or 26. The 0.1.10 GitHub workflow passed unit tests, TypeScript, web export, npm audit, Playwright, Trivy and unsigned Windows x64 packaging. Actual Windows upgrade and Android device acceptance remain separate checks.</p>
-  <p><strong>Project facts.</strong> Pairvoy for Family is developed separately from Pairvoy for couples and has its own local data store. It includes nine built-in goal categories, including Health, Learning, Home, and Finance, plus adult-managed custom categories. The source is maintained in a private repository with an MIT license file.</p>
 </section>
 
 <section id="privacy" class="section" aria-labelledby="family-privacy-title">
@@ -139,7 +126,6 @@
   <div class="release-panel family-release">
     <div id="beta">
       <h3>Pairvoy for Family 0.1.10</h3>
-      <p>Testing build <code>4acc925</code> is available for Windows and Android. Use sample data while you evaluate the app.</p>
       <h3>What's new</h3>
       <ul class="pairvoy-release-list">
         <li>The Home Task Activity filters and their options follow the selected light or dark theme.</li>
@@ -150,7 +136,6 @@
       </ul>
       <h3>Installation and upgrades</h3>
       <p>For Windows testing, download the setup, verify its SHA-256 checksum, close Pairvoy and run the unsigned setup using the same Windows account and installation scope. Back up local data first. The installer is designed to retain existing records; actual in-place upgrade retention is not yet certified.</p>
-      <p class="family-release-note">Use fictional data during testing. Separate authenticated accounts and cloud sync are not available in this edition. Do not uninstall or clear application data to upgrade.</p>
     </div>
     <div class="release-status">
       <!-- FAMILY-WINDOWS-START -->
