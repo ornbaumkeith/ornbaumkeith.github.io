@@ -60,7 +60,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .blog-page .prose figure{margin-inline:0}
 .blog-page .toc a:hover{text-decoration:underline}
 .blog-page .archive-tools select{min-width:135px}
-.blog-page .conversation .btn{color:var(--purple-hover);text-decoration:none}
+.blog-page .conversation .btn{text-decoration:none}
+.blog-page .conversation .btn:not(.primary){color:var(--purple-hover)}
+.blog-page .conversation .btn.primary,.blog-page .conversation .btn.primary:hover{color:#fff}
 
 /* Full-width editorial artwork for the financial health and personal goals posts. */
 .blog-feature .editorial-wide,.card .editorial-wide{display:block;width:100%;aspect-ratio:9/4 !important;object-fit:cover !important;object-position:center;background:#fbf7ed}
