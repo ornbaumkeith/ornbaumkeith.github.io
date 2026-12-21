@@ -1,0 +1,61 @@
+name: Publish ClearWorth Planner 1.3.4
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/publish-clearworth-134.yml']
+permissions:
+  contents: write
+concurrency: clearworth-134-publication
+jobs:
+  release:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify the private Windows build and fetch only the pinned archive
+        env:
+          GH_TOKEN: ${{ secrets.CLEARWORTH_BUILD_READ_TOKEN }}
+          SOURCE: repos/ornbaumkeith/ClearWorth/actions
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Set CLEARWORTH_BUILD_READ_TOKEN in website Actions secrets with Actions read access to ClearWorth."
+            exit 1
+          fi
+          gh api "$SOURCE/runs/50717901128" | jq -e '.head_sha == "8600925f61d3950a64a89e084b2f301c810980cb" and .head_branch == "main" and .conclusion == "success" and .event == "push"' >/dev/null
+          gh api "$SOURCE/artifacts/17403640715/zip" > build.zip
+          echo "27c57c2cea876dbe0cff8d83331a7c2c44f44e3e7cad7565028628474a12d36d  build.zip" | sha256sum --check
+      - name: Select public files and generate release checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir public
+          unzip -p build.zip 'dist/ClearWorthPlanner Setup 1.3.4.exe' > public/ClearWorthPlanner.Setup.1.3.4.exe
+          unzip -p build.zip 'dist/ClearWorth-1.3.4-SBOM.cdx.json' > public/ClearWorth-1.3.4-SBOM.cdx.json
+          cd public
+          file ClearWorthPlanner.Setup.1.3.4.exe | grep 'PE32'
+          jq -e '.bomFormat == "CycloneDX" and (.components | length > 0)' ClearWorth-1.3.4-SBOM.cdx.json >/dev/null
+          sha256sum *.exe *.json > SHA256SUMS-1.3.4.txt
+          sha256sum --check SHA256SUMS-1.3.4.txt
+      - name: Publish unsigned Windows installer and verify the uploaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: clearworthplanner-v1.3.4
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          ClearWorth Planner 1.3.4 for Windows 10/11 x64
+
+          This update adds Investments, dashboard widget previews, streamlined menus, compact layouts, printable reports and updated Help. New Windows-protected backups require the same PC and Windows account. Verify a portable backup before migrating. Existing unencrypted copies stay unencrypted.
+
+          Back up and validate your data before upgrading. This installer is unsigned. Compare its SHA-256 with the included checksums before running Setup. Third-party notices are included in the application. The CycloneDX inventory accompanies the installer.
+
+          Automated Windows build and Electron demo checks passed for source 8600925f61d3950a64a89e084b2f301c810980cb. This does not establish independent certification or full manual acceptance.
+          NOTES
+          gh release create "$TAG" public/* --draft --target "$GITHUB_SHA" --title 'ClearWorth Planner 1.3.4 for Windows' --notes-file notes.md
+          gh release download "$TAG" --dir verify
+          cmp public/SHA256SUMS-1.3.4.txt verify/SHA256SUMS-1.3.4.txt
+          (cd verify && sha256sum --check SHA256SUMS-1.3.4.txt)
+          gh release edit "$TAG" --draft=false --latest=false
