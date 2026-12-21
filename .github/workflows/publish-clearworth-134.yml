@@ -15,12 +15,12 @@ jobs:
     steps:
       - name: Verify the private Windows build and fetch only the pinned archive
         env:
-          GH_TOKEN: ${{ secrets.CLEARWORTH_BUILD_READ_TOKEN }}
+          GH_TOKEN: ${{ secrets.CLEARWORTH || secrets.CLEARWORTH_BUILD_READ_TOKEN }}
           SOURCE: repos/ornbaumkeith/ClearWorth/actions
         run: |
           set -euo pipefail
           if [[ -z "$GH_TOKEN" ]]; then
-            echo "::error::Set CLEARWORTH_BUILD_READ_TOKEN in website Actions secrets with Actions read access to ClearWorth."
+            echo "::error::Set ClearWorth or CLEARWORTH_BUILD_READ_TOKEN in website Actions secrets with Actions read access to ClearWorth."
             exit 1
           fi
           gh api "$SOURCE/runs/50717901128" | jq -e '.head_sha == "8600925f61d3950a64a89e084b2f301c810980cb" and .head_branch == "main" and .conclusion == "success" and .event == "push"' >/dev/null
